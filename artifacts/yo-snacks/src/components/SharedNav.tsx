@@ -4,13 +4,9 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 import { useShopifyCart } from "@/context/ShopifyCartContext";
 
 const navLinks = [
-  { name: "Home", href: "/" },
-  { name: "Flavors", href: "/flavors" },
+  { name: "Our Story", href: "/ourstory" },
   { name: "Shop", href: "/shop" },
-  { name: "Why Us", href: "/why-us" },
-  { name: "Our Story", href: "/story" },
-  { name: "Where to Buy", href: "/where-to-buy" },
-  { name: "Contact", href: "/contact" },
+  { name: "Store Locator", href: "/store-locator" },
 ];
 
 export default function SharedNav() {
@@ -56,12 +52,6 @@ export default function SharedNav() {
                 </span>
               )}
             </Link>
-            <Link
-              href="/shop"
-              className="bg-[#FFE000] text-black px-5 py-2 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors"
-            >
-              Shop Now
-            </Link>
           </div>
 
           <button className="md:hidden text-white" onClick={() => setIsOpen(true)}>
@@ -92,13 +82,6 @@ export default function SharedNav() {
               className="flex items-center gap-3 text-3xl font-display uppercase tracking-widest text-white hover:text-[#FFE000]"
             >
               <ShoppingBag size={25} /> Cart ({cart?.totalQuantity ?? 0})
-            </Link>
-            <Link
-              href="/shop"
-              onClick={() => setIsOpen(false)}
-              className="mt-2 bg-[#FFE000] text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xl hover:bg-white transition-colors"
-            >
-              Shop Now
             </Link>
           </div>
         </div>

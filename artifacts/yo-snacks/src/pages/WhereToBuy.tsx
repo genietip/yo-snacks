@@ -70,10 +70,10 @@ export default function WhereToBuy() {
             className="mb-10 text-center"
           >
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#888888]">
-              Find your crunch
+              Find Yo-Snacks near you
             </p>
             <h1 className="font-display text-[clamp(2.8rem,7vw,5.5rem)] uppercase leading-none">
-              Where to <span className="text-[#FFE000]">Buy</span>
+              Store <span className="text-[#FFE000]">Locator</span>
             </h1>
             <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-gray-400 md:text-base">
               Find Yo-Snacks at these local stores. Tap a location for directions in Google Maps.

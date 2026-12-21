@@ -1,16 +1,12 @@
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Instagram, Sparkles } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowRight, Instagram } from "lucide-react";
 import { Link } from "wouter";
 import SharedNav from "@/components/SharedNav";
-import FlavorQuiz from "@/components/FlavorQuiz";
 
 const TIKTOK_URL = "https://www.tiktok.com/@yosnacks";
 const INSTAGRAM_URL = "https://www.instagram.com/eatyo_snacks?xtok=cGY1bWJnaWNzdHdr&utm_source=qr";
 
 export default function Home() {
-  const [quizOpen, setQuizOpen] = useState(false);
-
   return (
     <>
       <div className="h-screen flex flex-col overflow-hidden bg-[#1A1A1A] text-white">
@@ -53,28 +49,18 @@ export default function Home() {
                     Shop Now
                   </Link>
                   <Link
-                    href="/flavors"
+                    href="/ourstory"
                     className="bg-[#FFE000] text-black px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors"
                   >
-                    Explore Flavors
+                    Our Story
                   </Link>
                   <Link
-                    href="/where-to-buy"
+                    href="/store-locator"
                     className="border border-[rgba(255,255,255,0.2)] text-white px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-[rgba(255,255,255,0.1)] transition-colors"
                   >
-                    Where to Buy <ArrowRight size={12} className="inline ml-1" />
+                    Store Locator <ArrowRight size={12} className="inline ml-1" />
                   </Link>
                 </div>
-
-                {/* Quiz CTA */}
-                <button
-                  onClick={() => setQuizOpen(true)}
-                  className="w-fit flex items-center gap-2 text-[#FFE000] text-xs font-bold uppercase tracking-wider hover:gap-3 transition-all group"
-                >
-                  <Sparkles size={13} className="shrink-0" />
-                  Which flavor are you?
-                  <span className="text-[#FFE000]/60 group-hover:text-[#FFE000] transition-colors">→</span>
-                </button>
 
                 {/* Cert pills */}
                 <div className="flex flex-wrap gap-2">
@@ -162,11 +148,6 @@ export default function Home() {
           </div>
         </div>
       </div>
-
-      {/* Flavor Quiz Modal */}
-      <AnimatePresence>
-        {quizOpen && <FlavorQuiz onClose={() => setQuizOpen(false)} />}
-      </AnimatePresence>
     </>
   );
 }

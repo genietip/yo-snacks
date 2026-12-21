@@ -5,10 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/Home";
 import EmailPopup from "@/components/EmailPopup";
-import Flavors from "@/pages/Flavors";
-import WhyUs from "@/pages/WhyUs";
 import Story from "@/pages/Story";
-import Contact from "@/pages/Contact";
 import WhereToBuy from "@/pages/WhereToBuy";
 import Shop from "@/pages/Shop";
 import Cart from "@/pages/Cart";
@@ -20,11 +17,8 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
-      <Route path="/flavors" component={Flavors} />
-      <Route path="/why-us" component={WhyUs} />
-      <Route path="/story" component={Story} />
-      <Route path="/contact" component={Contact} />
-      <Route path="/where-to-buy" component={WhereToBuy} />
+      <Route path="/ourstory" component={Story} />
+      <Route path="/store-locator" component={WhereToBuy} />
       <Route path="/shop" component={Shop} />
       <Route path="/cart" component={Cart} />
       <Route component={NotFound} />
