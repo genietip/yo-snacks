@@ -3,9 +3,12 @@ const API_VERSION = "2026-10";
 const rawStoreDomain = import.meta.env.VITE_SHOPIFY_STORE_DOMAIN?.trim();
 const rawStorefrontToken = import.meta.env.VITE_SHOPIFY_STOREFRONT_TOKEN?.trim();
 
-export const isShopifyConfigured = Boolean(rawStoreDomain && rawStorefrontToken);
-
 const storeDomain = rawStoreDomain?.replace(/^https?:\/\//, "").replace(/\/+$/, "");
+const validStoreDomain = Boolean(
+  storeDomain && /^[a-z0-9-]+\.myshopify\.com$/i.test(storeDomain),
+);
+
+export const isShopifyConfigured = validStoreDomain;
 
 export type ShopifyMoney = {
   amount: string;
@@ -67,14 +70,14 @@ type GraphQLResponse<T> = {
 
 const PRODUCTS_QUERY = `#graphql
   query YoSnacksProducts {
-    products(first: 24, sortKey: BEST_SELLING) {
+    products(first: 12, sortKey: BEST_SELLING) {
       nodes {
         id
         title
         handle
         description
         featuredImage { url altText }
-        variants(first: 50) {
+        variants(first: 12) {
           nodes {
             id
             title
@@ -122,8 +125,8 @@ async function shopifyRequest<T>(
   query: string,
   variables?: Record<string, unknown>,
 ): Promise<T> {
-  if (!storeDomain || !rawStorefrontToken) {
-    throw new Error("Shopify is not configured for this site yet.");
+  if (!storeDomain || !validStoreDomain) {
+    throw new Error("Add a valid Shopify myshopify.com domain to configure the shop.");
   }
 
   const response = await fetch(
@@ -132,7 +135,9 @@ async function shopifyRequest<T>(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Shopify-Storefront-Access-Token": rawStorefrontToken,
+        ...(rawStorefrontToken
+          ? { "X-Shopify-Storefront-Access-Token": rawStorefrontToken }
+          : {}),
       },
       body: JSON.stringify({ query, variables }),
     },

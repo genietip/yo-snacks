@@ -102,10 +102,10 @@ export default function Shop() {
 
         {!configured ? (
           <ShopNotice title="Shopify checkout needs configuration">
-            Add the Shopify storefront domain and public Storefront API token to
-            the site’s build environment. See <code>SHOPIFY_SETUP.md</code> for
-            the exact AWS Amplify variable names. Admin API credentials are not
-            needed or used by this storefront.
+            Add your Shopify <code>.myshopify.com</code> domain to the site’s
+            build environment. This shop uses Shopify’s public tokenless
+            Storefront API, so the Headless channel and an API token aren’t
+            required. See <code>SHOPIFY_SETUP.md</code> for AWS Amplify steps.
           </ShopNotice>
         ) : loading ? (
           <p className="py-20 text-center text-sm text-gray-400">Loading the lineup…</p>
