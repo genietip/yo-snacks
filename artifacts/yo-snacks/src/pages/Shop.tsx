@@ -113,8 +113,8 @@ export default function Shop() {
           <ShopNotice title="We couldn't load the shop">{loadError}</ShopNotice>
         ) : products.length === 0 ? (
           <ShopNotice title="Products are not available yet">
-            Publish products to your Shopify Online Store sales channel, then
-            refresh this page.
+            Publish products to this Yo-Snacks Headless storefront in Shopify,
+            then refresh this page.
           </ShopNotice>
         ) : (
           <>

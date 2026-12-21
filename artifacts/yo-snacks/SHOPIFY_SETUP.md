@@ -7,13 +7,15 @@ Shopify Admin credentials.
 ## Shopify settings
 
 1. In Shopify Admin, confirm the products and pack-size variants are active and
-   published to the **Online Store** sales channel.
+   published to the Yo-Snacks **Headless storefront**. Publishing only to the
+   Online Store theme does not publish products to a separate Headless storefront.
 2. Set prices and inventory for each variant.
 3. Configure shipping zones/rates, payment methods, taxes, and store policies in
    Shopify Admin. Shopify calculates shipping and taxes during checkout.
-4. Create a **public Storefront API access token** using Shopify's supported
-   storefront/headless setup. It needs permission to read products and create
-   carts/checkouts. Do not use an Admin API token.
+4. Create a **public Storefront API access token** using Shopify's **Headless**
+   sales channel. Keep its default Storefront API permissions, which allow the
+   storefront to read products and create carts/checkouts. Do not use an Admin
+   API token.
 
 ## AWS Amplify environment
 
