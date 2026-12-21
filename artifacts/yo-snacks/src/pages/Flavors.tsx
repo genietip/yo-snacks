@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { Link } from "wouter";
 import SharedNav from "@/components/SharedNav";
 
 const flavors = [
@@ -12,7 +13,7 @@ const flavors = [
     img: "/tikka-masala.png",
     desc: "Aromatic spices, savory depth, a kiss of heat. Inspired by the streets of Mumbai — now in your hands.",
     tags: ["Bold", "Spicy", "Aromatic"],
-    cta: { label: "See Details", href: "https://yo-snacks.com/wp-content/uploads/2026/05/YC_TikkaMasala_1.5oz_5.5x8.5_r1.pdf", external: true },
+    cta: { label: "Shop Now", href: "/shop", external: false },
     testId: "card-flavor-tikka",
   },
   {
@@ -24,7 +25,7 @@ const flavors = [
     img: "/sweet-spice.png",
     desc: "Sweet meets heat meets island energy. A tropical adventure that lands crunchy and leaves you wanting more.",
     tags: ["Sweet", "Tropical", "Bold"],
-    cta: { label: "Where to Buy", href: "/where-to-buy", external: false },
+    cta: { label: "Shop Now", href: "/shop", external: false },
     testId: "card-flavor-caribbean",
   },
 ];
@@ -83,15 +84,9 @@ export default function Flavors() {
                       </span>
                     ))}
                   </div>
-                  {flavor.cta.external ? (
-                    <a href={flavor.cta.href} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-white font-bold uppercase tracking-wider text-xs hover:text-[#FFE000] transition-colors">
-                      {flavor.cta.label} <ArrowRight size={12} />
-                    </a>
-                  ) : (
-                    <a href={flavor.cta.href} className="inline-flex items-center gap-1.5 text-white font-bold uppercase tracking-wider text-xs hover:text-[#FFE000] transition-colors">
-                      {flavor.cta.label} <ArrowRight size={12} />
-                    </a>
-                  )}
+                  <Link href={flavor.cta.href} className="inline-flex items-center gap-1.5 text-white font-bold uppercase tracking-wider text-xs hover:text-[#FFE000] transition-colors">
+                    {flavor.cta.label} <ArrowRight size={12} />
+                  </Link>
                 </div>
               </div>
             </motion.div>

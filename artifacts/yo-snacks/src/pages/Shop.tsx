@@ -1,0 +1,226 @@
+import { useEffect, useState } from "react";
+import { Link } from "wouter";
+import { ArrowRight, ShoppingBag } from "lucide-react";
+import SharedNav from "@/components/SharedNav";
+import { useShopifyCart } from "@/context/ShopifyCartContext";
+import {
+  formatShopifyMoney,
+  getProducts,
+  type ShopifyProduct,
+} from "@/lib/shopify";
+
+function getDefaultVariant(product: ShopifyProduct) {
+  return (
+    product.variants.nodes.find((variant) => variant.availableForSale) ??
+    product.variants.nodes[0]
+  );
+}
+
+export default function Shop() {
+  const [products, setProducts] = useState<ShopifyProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
+  const [addingVariant, setAddingVariant] = useState<string | null>(null);
+  const { addItem, cart, configured, error, clearError } = useShopifyCart();
+
+  useEffect(() => {
+    let active = true;
+    if (!configured) {
+      setLoading(false);
+      return;
+    }
+
+    getProducts()
+      .then((items) => {
+        if (active) {
+          setProducts(items);
+          setSelectedVariants(
+            Object.fromEntries(
+              items.flatMap((product) => {
+                const variant = getDefaultVariant(product);
+                return variant ? [[product.id, variant.id]] : [];
+              }),
+            ),
+          );
+        }
+      })
+      .catch((requestError) => {
+        if (active) {
+          setLoadError(
+            requestError instanceof Error
+              ? requestError.message
+              : "We couldn't load the shop right now.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [configured]);
+
+  const handleAdd = async (variantId: string) => {
+    clearError();
+    setAddingVariant(variantId);
+    try {
+      await addItem(variantId);
+    } catch {
+      // The cart context displays the Shopify error next to the shop controls.
+    } finally {
+      setAddingVariant(null);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#1A1A1A] text-white">
+      <SharedNav />
+      <main className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
+        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#888888]">
+              Big flavor, shipped to you
+            </p>
+            <h1 className="font-display text-[clamp(3rem,8vw,6rem)] uppercase leading-none">
+              Shop <span className="text-[#FFE000]">Yo-Snacks</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 md:text-base">
+              Shop the lineup and check out securely through Shopify.
+            </p>
+          </div>
+          <Link
+            href="/cart"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs font-bold uppercase tracking-wider transition-colors hover:border-[#FFE000] hover:text-[#FFE000]"
+          >
+            <ShoppingBag size={15} />
+            Cart ({cart?.totalQuantity ?? 0})
+          </Link>
+        </div>
+
+        {!configured ? (
+          <ShopNotice title="Shopify checkout needs configuration">
+            Add the Shopify storefront domain and public Storefront API token to
+            the site’s build environment. See <code>SHOPIFY_SETUP.md</code> for
+            the exact AWS Amplify variable names. Admin API credentials are not
+            needed or used by this storefront.
+          </ShopNotice>
+        ) : loading ? (
+          <p className="py-20 text-center text-sm text-gray-400">Loading the lineup…</p>
+        ) : loadError ? (
+          <ShopNotice title="We couldn't load the shop">{loadError}</ShopNotice>
+        ) : products.length === 0 ? (
+          <ShopNotice title="Products are not available yet">
+            Publish products to your Shopify Online Store sales channel, then
+            refresh this page.
+          </ShopNotice>
+        ) : (
+          <>
+            {error && (
+              <div
+                role="alert"
+                className="mb-6 rounded-xl border border-[#FF4D4D]/30 bg-[#FF4D4D]/10 px-4 py-3 text-sm text-[#ffb4b4]"
+              >
+                {error}
+              </div>
+            )}
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((product) => {
+                const variant =
+                  product.variants.nodes.find(
+                    (item) => item.id === selectedVariants[product.id],
+                  ) ?? getDefaultVariant(product);
+                const availableVariants = product.variants.nodes;
+                const unavailable = !variant?.availableForSale;
+
+                return (
+                  <article
+                    key={product.id}
+                    className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#242424]"
+                  >
+                    <div className="flex aspect-square items-center justify-center bg-white p-7">
+                      {product.featuredImage ? (
+                        <img
+                          src={product.featuredImage.url}
+                          alt={product.featuredImage.altText || product.title}
+                          loading="lazy"
+                          className="h-full w-full object-contain"
+                        />
+                      ) : (
+                        <div className="text-center font-display text-3xl uppercase text-[#1A1A1A]">
+                          Yo-Snacks
+                        </div>
+                      )}
+                    </div>
+                    <div className="flex flex-1 flex-col p-5">
+                      <h2 className="font-display text-2xl uppercase leading-tight">
+                        {product.title}
+                      </h2>
+                      {product.description && (
+                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-400">
+                          {product.description}
+                        </p>
+                      )}
+
+                      {availableVariants.length > 1 && (
+                        <label className="mt-4 block">
+                          <span className="mb-1.5 block text-[10px] font-bold uppercase tracking-wider text-gray-400">
+                            Pack size
+                          </span>
+                          <select
+                            value={variant?.id ?? ""}
+                            onChange={(event) =>
+                              setSelectedVariants((current) => ({
+                                ...current,
+                                [product.id]: event.target.value,
+                              }))
+                            }
+                            className="w-full rounded-xl border border-white/10 bg-[#1A1A1A] px-3 py-3 text-sm text-white outline-none focus:border-[#FFE000]"
+                          >
+                            {availableVariants.map((option) => (
+                              <option key={option.id} value={option.id}>
+                                {option.title} · {formatShopifyMoney(option.price)}
+                                {!option.availableForSale ? " · Sold out" : ""}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      )}
+
+                      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                        <span className="text-lg font-bold text-[#FFE000]">
+                          {variant ? formatShopifyMoney(variant.price) : "Unavailable"}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={!variant || unavailable || addingVariant === variant.id}
+                          onClick={() => variant && void handleAdd(variant.id)}
+                          className="inline-flex items-center gap-2 rounded-full bg-[#FFE000] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:bg-white/15 disabled:text-white/45"
+                        >
+                          {addingVariant === variant?.id ? "Adding…" : unavailable ? "Sold Out" : "Add to Cart"}
+                          {addingVariant !== variant?.id && <ArrowRight size={14} />}
+                        </button>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}
+
+function ShopNotice({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mx-auto max-w-2xl rounded-3xl border border-white/10 bg-[#242424] p-7 text-center md:p-10">
+      <ShoppingBag className="mx-auto mb-4 text-[#FFE000]" size={28} />
+      <h2 className="font-display text-2xl uppercase">{title}</h2>
+      <p className="mt-3 text-sm leading-relaxed text-gray-400">{children}</p>
+    </section>
+  );
+}

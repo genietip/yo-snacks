@@ -10,6 +10,9 @@ import WhyUs from "@/pages/WhyUs";
 import Story from "@/pages/Story";
 import Contact from "@/pages/Contact";
 import WhereToBuy from "@/pages/WhereToBuy";
+import Shop from "@/pages/Shop";
+import Cart from "@/pages/Cart";
+import { ShopifyCartProvider } from "@/context/ShopifyCartContext";
 
 const queryClient = new QueryClient();
 
@@ -22,6 +25,8 @@ function Router() {
       <Route path="/story" component={Story} />
       <Route path="/contact" component={Contact} />
       <Route path="/where-to-buy" component={WhereToBuy} />
+      <Route path="/shop" component={Shop} />
+      <Route path="/cart" component={Cart} />
       <Route component={NotFound} />
     </Switch>
   );
@@ -30,13 +35,15 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
-          <Router />
-          <EmailPopup />
-        </WouterRouter>
-        <Toaster />
-      </TooltipProvider>
+      <ShopifyCartProvider>
+        <TooltipProvider>
+          <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+            <Router />
+            <EmailPopup />
+          </WouterRouter>
+          <Toaster />
+        </TooltipProvider>
+      </ShopifyCartProvider>
     </QueryClientProvider>
   );
 }

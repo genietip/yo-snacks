@@ -47,6 +47,12 @@ export default function Home() {
                 {/* Primary CTAs */}
                 <div className="flex flex-wrap gap-3">
                   <Link
+                    href="/shop"
+                    className="bg-[#FF4D4D] text-white px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white hover:text-black transition-colors"
+                  >
+                    Shop Now
+                  </Link>
+                  <Link
                     href="/flavors"
                     className="bg-[#FFE000] text-black px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors"
                   >

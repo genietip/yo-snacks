@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, ShoppingBag, X } from "lucide-react";
+import { useShopifyCart } from "@/context/ShopifyCartContext";
 
 const navLinks = [
   { name: "Home", href: "/" },
   { name: "Flavors", href: "/flavors" },
+  { name: "Shop", href: "/shop" },
   { name: "Why Us", href: "/why-us" },
   { name: "Our Story", href: "/story" },
   { name: "Where to Buy", href: "/where-to-buy" },
@@ -14,6 +16,7 @@ const navLinks = [
 export default function SharedNav() {
   const [isOpen, setIsOpen] = useState(false);
   const [location] = useLocation();
+  const { cart } = useShopifyCart();
 
   return (
     <>
@@ -37,12 +40,27 @@ export default function SharedNav() {
             ))}
           </div>
 
-          <div className="hidden md:flex">
+          <div className="hidden md:flex items-center gap-4">
             <Link
-              href="/where-to-buy"
+              href="/cart"
+              aria-label={`Cart, ${cart?.totalQuantity ?? 0} items`}
+              className={`relative flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors ${
+                location === "/cart" ? "text-[#FFE000]" : "text-gray-300 hover:text-white"
+              }`}
+            >
+              <ShoppingBag size={16} />
+              Cart
+              {!!cart?.totalQuantity && (
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#FFE000] px-1 text-[10px] text-black">
+                  {cart.totalQuantity}
+                </span>
+              )}
+            </Link>
+            <Link
+              href="/shop"
               className="bg-[#FFE000] text-black px-5 py-2 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-white transition-colors"
             >
-              Where to Buy
+              Shop Now
             </Link>
           </div>
 
@@ -69,11 +87,18 @@ export default function SharedNav() {
               </Link>
             ))}
             <Link
-              href="/where-to-buy"
+              href="/cart"
               onClick={() => setIsOpen(false)}
-              className="mt-8 bg-[#FFE000] text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xl hover:bg-white transition-colors"
+              className="flex items-center gap-3 text-3xl font-display uppercase tracking-widest text-white hover:text-[#FFE000]"
             >
-              Where to Buy
+              <ShoppingBag size={25} /> Cart ({cart?.totalQuantity ?? 0})
+            </Link>
+            <Link
+              href="/shop"
+              onClick={() => setIsOpen(false)}
+              className="mt-2 bg-[#FFE000] text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-xl hover:bg-white transition-colors"
+            >
+              Shop Now
             </Link>
           </div>
         </div>
