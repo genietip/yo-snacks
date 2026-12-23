@@ -25,7 +25,7 @@ type ShopifyCartContextValue = {
   busy: boolean;
   error: string | null;
   configured: boolean;
-  addItem: (variantId: string, quantity?: number) => Promise<void>;
+  addItem: (variantId: string, quantity?: number) => Promise<ShopifyCart | null>;
   changeQuantity: (lineId: string, quantity: number) => Promise<void>;
   removeItem: (lineId: string) => Promise<void>;
   checkout: () => void;
@@ -87,17 +87,20 @@ export function ShopifyCartProvider({ children }: { children: ReactNode }) {
   }, [saveCart]);
 
   const runCartUpdate = useCallback(
-    async (update: () => Promise<ShopifyCart>) => {
+    async (update: () => Promise<ShopifyCart>): Promise<ShopifyCart | null> => {
       setBusy(true);
       setError(null);
       try {
-        saveCart(await update());
+        const updatedCart = await update();
+        saveCart(updatedCart);
+        return updatedCart;
       } catch (updateError) {
         setError(
           updateError instanceof Error
             ? updateError.message
             : "We couldn't update your cart. Please try again.",
         );
+        return null;
       } finally {
         setBusy(false);
       }
@@ -114,10 +117,9 @@ export function ShopifyCartProvider({ children }: { children: ReactNode }) {
       }
 
       if (cart) {
-        await runCartUpdate(() => addCartLine(cart.id, variantId, quantity));
-      } else {
-        await runCartUpdate(() => createCart(variantId, quantity));
+        return runCartUpdate(() => addCartLine(cart.id, variantId, quantity));
       }
+      return runCartUpdate(() => createCart(variantId, quantity));
     },
     [cart, runCartUpdate],
   );

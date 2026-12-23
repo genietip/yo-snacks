@@ -67,7 +67,10 @@ export default function Shop() {
     clearError();
     setAddingVariant(variantId);
     try {
-      await addItem(variantId);
+      const updatedCart = await addItem(variantId);
+      if (updatedCart?.checkoutUrl) {
+        window.location.assign(updatedCart.checkoutUrl);
+      }
     } catch {
       // The cart context displays the Shopify error next to the shop controls.
     } finally {
@@ -76,24 +79,24 @@ export default function Shop() {
   };
 
   return (
-    <div className="min-h-screen bg-[#1A1A1A] text-white">
+    <div className="h-screen overflow-hidden bg-[#1A1A1A] text-white">
       <SharedNav />
-      <main className="mx-auto max-w-7xl px-5 py-12 md:px-10 md:py-16">
-        <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <main className="mx-auto flex h-[calc(100svh-5rem)] max-w-7xl flex-col overflow-hidden px-5 py-4 md:px-10 md:py-5">
+        <div className="mb-4 flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-[#888888]">
+            <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#888888]">
               Big flavor, shipped to you
             </p>
-            <h1 className="font-display text-[clamp(3rem,8vw,6rem)] uppercase leading-none">
+            <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] uppercase leading-none">
               Shop <span className="text-[#FFE000]">Yo-Snacks</span>
             </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-gray-400 md:text-base">
+            <p className="mt-2 max-w-xl text-xs leading-relaxed text-gray-400 md:text-sm">
               Shop the lineup and check out securely through Shopify.
             </p>
           </div>
           <Link
             href="/cart"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-xs font-bold uppercase tracking-wider transition-colors hover:border-[#FFE000] hover:text-[#FFE000]"
+            className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/15 px-4 py-2.5 text-[10px] font-bold uppercase tracking-wider transition-colors hover:border-[#FFE000] hover:text-[#FFE000]"
           >
             <ShoppingBag size={15} />
             Cart ({cart?.totalQuantity ?? 0})
@@ -126,7 +129,12 @@ export default function Shop() {
                 {error}
               </div>
             )}
-            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div
+              className="grid min-h-0 flex-1 auto-rows-fr gap-4 overflow-y-auto"
+              style={{
+                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 28rem), 1fr))",
+              }}
+            >
               {products.map((product) => {
                 const variant =
                   product.variants.nodes.find(
@@ -138,9 +146,9 @@ export default function Shop() {
                 return (
                   <article
                     key={product.id}
-                    className="flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#242424]"
+                    className="flex min-h-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#242424] md:flex-row"
                   >
-                    <div className="flex aspect-square items-center justify-center bg-white p-7">
+                    <div className="flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden bg-[#1A1A1A] md:aspect-auto md:w-[38%]">
                       {product.featuredImage ? (
                         <img
                           src={product.featuredImage.url}
@@ -154,12 +162,12 @@ export default function Shop() {
                         </div>
                       )}
                     </div>
-                    <div className="flex flex-1 flex-col p-5">
-                      <h2 className="font-display text-2xl uppercase leading-tight">
+                    <div className="flex min-w-0 flex-1 flex-col p-4 md:p-5">
+                      <h2 className="font-display text-xl uppercase leading-tight md:text-2xl">
                         {product.title}
                       </h2>
                       {product.description && (
-                        <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-gray-400">
+                          <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-gray-400 md:text-sm">
                           {product.description}
                         </p>
                       )}
