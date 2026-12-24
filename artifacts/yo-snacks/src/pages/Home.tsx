@@ -9,7 +9,7 @@ const INSTAGRAM_URL = "https://www.instagram.com/eatyo_snacks?xtok=cGY1bWJnaWNzd
 export default function Home() {
   return (
     <>
-      <div className="h-screen flex flex-col overflow-hidden bg-[#1A1A1A] text-white">
+      <div className="h-screen flex flex-col overflow-hidden bg-white text-[#1A1A1A]">
         <SharedNav />
 
         <div className="flex-1 flex flex-col min-h-0">
@@ -18,7 +18,7 @@ export default function Home() {
             {/* LEFT — brand copy */}
             <div className="relative flex flex-col justify-center px-8 md:px-12 lg:px-16 py-6 overflow-hidden">
               <div className="absolute inset-0 flex items-center justify-center opacity-[0.025] select-none pointer-events-none">
-                <span className="text-[18vw] md:text-[12vw] font-display whitespace-nowrap text-white leading-none">YO YO</span>
+                <span className="text-[18vw] md:text-[12vw] font-display whitespace-nowrap text-black leading-none opacity-[0.025]">YO YO</span>
               </div>
 
               <motion.div
@@ -33,10 +33,10 @@ export default function Home() {
 
                 <h1 className="text-[clamp(2.6rem,5.5vw,5rem)] font-display leading-[0.88] uppercase">
                   Snacks That<br />
-                  <span className="text-[#FFE000]">Hit Different</span>
+                  <span className="text-[#806300]">Hit Different</span>
                 </h1>
 
-                <p className="text-sm md:text-base text-gray-300 max-w-xs font-body leading-relaxed">
+                <p className="text-sm md:text-base text-gray-700 max-w-xs font-body leading-relaxed">
                   Bold Spice. Serious Crunch.
                 </p>
 
@@ -56,7 +56,7 @@ export default function Home() {
                   </Link>
                   <Link
                     href="/store-locator"
-                    className="border border-[rgba(255,255,255,0.2)] text-white px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-[rgba(255,255,255,0.1)] transition-colors"
+                    className="border border-black/20 text-[#1A1A1A] px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-black/5 transition-colors"
                   >
                     Store Locator <ArrowRight size={12} className="inline ml-1" />
                   </Link>
@@ -65,7 +65,7 @@ export default function Home() {
                 {/* Cert pills */}
                 <div className="flex flex-wrap gap-2">
                   {["🌱 Vegan", "✅ Gluten Free", "🇺🇸 Made in USA", "🛡️ Allergen Free"].map((c) => (
-                    <span key={c} className="bg-[#242424] px-3 py-1 rounded-full text-xs text-gray-300 border border-[rgba(255,255,255,0.05)] font-body">
+                    <span key={c} className="bg-gray-100 px-3 py-1 rounded-full text-xs text-gray-700 border border-black/5 font-body">
                       {c}
                     </span>
                   ))}
@@ -73,12 +73,12 @@ export default function Home() {
 
                 {/* Social row */}
                 <div className="flex items-center gap-3">
-                  <span className="text-[10px] text-gray-500 font-bold uppercase tracking-widest">Follow</span>
+                  <span className="text-[10px] text-gray-600 font-bold uppercase tracking-widest">Follow</span>
                   <a
                     href={INSTAGRAM_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-8 h-8 rounded-full bg-[#242424] flex items-center justify-center hover:bg-[#FFE000] hover:text-black transition-colors"
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-[#1A1A1A] hover:bg-[#FFE000] hover:text-black transition-colors"
                     aria-label="Instagram"
                   >
                     <Instagram size={14} />
@@ -87,7 +87,7 @@ export default function Home() {
                     href={TIKTOK_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="w-8 h-8 rounded-full bg-[#242424] flex items-center justify-center hover:bg-[#FFE000] hover:text-black transition-colors"
+                    className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-[#1A1A1A] hover:bg-[#FFE000] hover:text-black transition-colors"
                     aria-label="TikTok"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
@@ -98,7 +98,7 @@ export default function Home() {
                     href={TIKTOK_URL}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-[10px] font-bold uppercase tracking-wider text-gray-500 hover:text-[#FFE000] transition-colors"
+                    className="text-[10px] font-bold uppercase tracking-wider text-gray-600 hover:text-[#927000] transition-colors"
                   >
                     @yosnacks
                   </a>

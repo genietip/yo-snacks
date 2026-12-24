@@ -16,7 +16,7 @@ export default function SharedNav() {
 
   return (
     <>
-      <nav className="w-full z-40 bg-[rgba(26,26,26,0.96)] border-b border-[rgba(255,255,255,0.05)] shrink-0">
+      <nav className="w-full z-40 border-b border-black/10 bg-white shrink-0">
         <div className="max-w-[1600px] mx-auto px-6 h-20 flex items-center justify-between">
           <Link href="/" className="flex items-center hover:opacity-80 transition-opacity">
             <img src="/yo-logo-transparent.png" alt="YO! Snacks" className="h-20 w-auto object-contain" />
@@ -28,7 +28,7 @@ export default function SharedNav() {
                 key={link.name}
                 href={link.href}
                 className={`text-xs uppercase font-bold tracking-widest transition-colors ${
-                  location === link.href ? "text-[#FFE000]" : "text-gray-300 hover:text-white"
+                  location === link.href ? "text-[#927000]" : "text-gray-700 hover:text-black"
                 }`}
               >
                 {link.name}
@@ -41,7 +41,7 @@ export default function SharedNav() {
               href="/cart"
               aria-label={`Cart, ${cart?.totalQuantity ?? 0} items`}
               className={`relative flex items-center gap-2 text-xs font-bold uppercase tracking-wider transition-colors ${
-                location === "/cart" ? "text-[#FFE000]" : "text-gray-300 hover:text-white"
+                location === "/cart" ? "text-[#927000]" : "text-gray-700 hover:text-black"
               }`}
             >
               <ShoppingBag size={16} />
@@ -54,15 +54,15 @@ export default function SharedNav() {
             </Link>
           </div>
 
-          <button className="md:hidden text-white" onClick={() => setIsOpen(true)}>
+          <button className="md:hidden text-[#1A1A1A]" onClick={() => setIsOpen(true)}>
             <Menu size={24} />
           </button>
         </div>
       </nav>
 
       {isOpen && (
-        <div className="fixed inset-0 z-50 bg-[#1A1A1A] flex flex-col items-center justify-center">
-          <button className="absolute top-6 right-6 text-white" onClick={() => setIsOpen(false)}>
+        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-white">
+          <button className="absolute top-6 right-6 text-[#1A1A1A]" onClick={() => setIsOpen(false)}>
             <X size={32} />
           </button>
           <div className="flex flex-col items-center gap-8">
@@ -71,7 +71,7 @@ export default function SharedNav() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsOpen(false)}
-                className="text-5xl font-display uppercase tracking-widest text-white hover:text-[#FFE000]"
+                className="text-5xl font-display uppercase tracking-widest text-[#1A1A1A] hover:text-[#927000]"
               >
                 {link.name}
               </Link>
@@ -79,7 +79,7 @@ export default function SharedNav() {
             <Link
               href="/cart"
               onClick={() => setIsOpen(false)}
-              className="flex items-center gap-3 text-3xl font-display uppercase tracking-widest text-white hover:text-[#FFE000]"
+              className="flex items-center gap-3 text-3xl font-display uppercase tracking-widest text-[#1A1A1A] hover:text-[#927000]"
             >
               <ShoppingBag size={25} /> Cart ({cart?.totalQuantity ?? 0})
             </Link>

@@ -102,34 +102,34 @@
   --elevate-1: rgba(0,0,0, .03);
   --elevate-2: rgba(0,0,0, .08);
 
-  --background: 0 0% 10%;
-  --foreground: 0 0% 100%;
-  --card: 0 0% 14%;
-  --card-foreground: 0 0% 100%;
-  --card-border: 0 0% 20%;
-  --border: 0 0% 20%;
-  --input: 0 0% 20%;
+  --background: 0 0% 100%;
+  --foreground: 0 0% 10%;
+  --card: 0 0% 97%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 0 0% 88%;
+  --border: 0 0% 88%;
+  --input: 0 0% 96%;
   --ring: 52 100% 50%;
   --primary: 52 100% 50%;
   --primary-foreground: 0 0% 10%;
   --secondary: 0 80% 65%;
   --secondary-foreground: 0 0% 100%;
-  --muted: 0 0% 14%;
-  --muted-foreground: 0 0% 53%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 38%;
   --accent: 100 35% 75%;
   --accent-foreground: 0 0% 10%;
   --destructive: 0 80% 65%;
   --destructive-foreground: 0 0% 100%;
-  --popover: 0 0% 14%;
-  --popover-foreground: 0 0% 100%;
-  --popover-border: 0 0% 20%;
-  --sidebar: 0 0% 10%;
-  --sidebar-foreground: 0 0% 100%;
-  --sidebar-border: 0 0% 20%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 0 0% 88%;
+  --sidebar: 0 0% 100%;
+  --sidebar-foreground: 0 0% 10%;
+  --sidebar-border: 0 0% 88%;
   --sidebar-primary: 52 100% 50%;
   --sidebar-primary-foreground: 0 0% 10%;
-  --sidebar-accent: 0 0% 14%;
-  --sidebar-accent-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 96%;
+  --sidebar-accent-foreground: 0 0% 10%;
   --sidebar-ring: 52 100% 50%;
   --chart-1: 52 100% 50%;
   --chart-2: 0 80% 65%;
@@ -222,8 +222,8 @@
   html { scroll-behavior: smooth; }
   body { 
     font-family: var(--font-body); 
-    background: var(--yo-black); 
-    color: white; 
+    background: #fff; 
+    color: #1A1A1A; 
     overflow-x: hidden; 
   }
 }

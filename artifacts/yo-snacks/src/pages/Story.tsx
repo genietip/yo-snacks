@@ -4,7 +4,7 @@ import SharedNav from "@/components/SharedNav";
 
 export default function Story() {
   return (
-    <div className="h-screen flex flex-col overflow-hidden bg-[#1A1A1A] text-white">
+    <div className="h-screen flex flex-col overflow-hidden bg-white text-[#1A1A1A]">
       <SharedNav />
 
       <div className="flex-1 min-h-0 flex items-center px-6 md:px-12 lg:px-16 py-6">
@@ -36,12 +36,12 @@ export default function Story() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <p className="text-[#888888] font-bold tracking-[0.2em] uppercase text-xs mb-3">Our Story</p>
+            <p className="text-gray-600 font-bold tracking-[0.2em] uppercase text-xs mb-3">Our Story</p>
             <h1 className="text-[clamp(2rem,4vw,3.6rem)] font-display uppercase leading-[0.9] mb-6">
               Built for Those Who<br />
-              <span className="text-[#FFE000]">Dare to Snack Different</span>
+              <span className="text-[#806300]">Dare to Snack Different</span>
             </h1>
-            <div className="space-y-4 text-gray-300 text-sm md:text-base leading-relaxed">
+            <div className="space-y-4 text-gray-700 text-sm md:text-base leading-relaxed">
               <p>
                 We got tired of the snack aisle looking the same. You had the "fun" brands packed with artificial everything, and the "healthy" brands that tasted like cardboard. Nothing hit right.
               </p>
@@ -50,14 +50,14 @@ export default function Story() {
               </p>
               <p>
                 We source the best ingredients, cook them in small batches right here in the USA, and season them heavily because life's too short for bland food. We're proving that{" "}
-                <strong className="text-white">you don't have to choose between delicious and clean</strong>.
+                <strong className="text-black">you don't have to choose between delicious and clean</strong>.
               </p>
             </div>
             <div className="flex gap-4 mt-7">
-              <Link href="/shop" className="bg-[#FFE000] text-black px-6 py-3 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-white transition-colors">
+              <Link href="/shop" className="bg-[#FFE000] text-black px-6 py-3 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-[#1A1A1A] hover:text-white transition-colors">
                 Shop Snacks
               </Link>
-              <Link href="/store-locator" className="border border-[rgba(255,255,255,0.2)] text-white px-6 py-3 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-[rgba(255,255,255,0.08)] transition-colors">
+              <Link href="/store-locator" className="border border-black/20 text-[#1A1A1A] px-6 py-3 rounded-full font-bold uppercase tracking-widest text-xs hover:bg-black/5 transition-colors">
                 Store Locator
               </Link>
             </div>

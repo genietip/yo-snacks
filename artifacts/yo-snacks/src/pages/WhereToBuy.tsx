@@ -58,7 +58,7 @@ const retailers = [
 
 export default function WhereToBuy() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#1A1A1A] text-white">
+    <div className="min-h-screen flex flex-col bg-white text-[#1A1A1A]">
       <SharedNav />
 
       <main className="flex-1 px-6 py-12 md:px-12 md:py-16">
@@ -73,9 +73,9 @@ export default function WhereToBuy() {
               Find Yo-Snacks near you
             </p>
             <h1 className="font-display text-[clamp(2.8rem,7vw,5.5rem)] uppercase leading-none">
-              Store <span className="text-[#FFE000]">Locator</span>
+              Store <span className="text-[#806300]">Locator</span>
             </h1>
-            <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-gray-400 md:text-base">
+              <p className="mx-auto mt-4 max-w-lg text-sm leading-relaxed text-gray-600 md:text-base">
               Find Yo-Snacks at these local stores. Tap a location for directions in Google Maps.
             </p>
           </motion.div>
@@ -87,9 +87,9 @@ export default function WhereToBuy() {
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#242424]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-black/10 bg-gray-50"
               >
-                <div className="aspect-[16/9] overflow-hidden bg-white/5">
+                <div className="aspect-[16/9] overflow-hidden bg-gray-100">
                   {retailer.image ? (
                     <img
                       src={retailer.image}
@@ -99,17 +99,17 @@ export default function WhereToBuy() {
                         retailer.imageFit === "contain"
                           ? "object-contain bg-white p-8"
                           : retailer.imageFit === "contain-dark"
-                            ? "object-contain bg-[#1A1A1A]"
+                            ? "object-contain bg-gray-100"
                           : "object-cover"
                       }`}
                     />
                   ) : (
                     <div className="flex h-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#303030] to-[#1f1f1f] px-6 text-center">
-                      <MapPin size={28} className="text-[#FFE000]" />
-                      <span className="font-display text-xl uppercase text-white/90">
+                      <MapPin size={28} className="text-[#806300]" />
+                      <span className="font-display text-xl uppercase text-gray-800">
                         {retailer.name}
                       </span>
-                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-500">
+                      <span className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
                         Storefront photo coming soon
                       </span>
                     </div>
@@ -117,17 +117,17 @@ export default function WhereToBuy() {
                 </div>
                 <div className="flex flex-1 flex-col justify-between p-5 md:p-6">
                   <div>
-                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE000]/10 text-[#FFE000]">
+                    <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFE000]/20 text-[#806300]">
                       <MapPin size={18} />
                     </div>
                     <h2 className="font-display text-2xl uppercase">{retailer.name}</h2>
-                    <p className="mt-1 text-sm leading-relaxed text-gray-400">{retailer.address}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-600">{retailer.address}</p>
                   </div>
                   <a
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(retailer.mapQuery)}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FFE000] transition-colors hover:text-white"
+                    className="mt-5 inline-flex w-fit items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#806300] transition-colors hover:text-black"
                   >
                     Open Google Maps <ArrowUpRight size={14} />
                   </a>

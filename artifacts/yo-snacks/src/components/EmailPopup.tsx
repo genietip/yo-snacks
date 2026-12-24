@@ -45,13 +45,13 @@ export default function EmailPopup() {
           role="dialog"
           aria-label="Get early access"
         >
-          <div className="relative bg-[#1A1A1A] border border-[rgba(255,228,0,0.3)] rounded-2xl p-5 shadow-2xl overflow-hidden">
+          <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white p-5 text-[#1A1A1A] shadow-2xl">
             {/* Yellow glow */}
             <div className="absolute -inset-px rounded-2xl pointer-events-none" style={{ boxShadow: "0 0 32px rgba(255,228,0,0.15)" }} />
 
             <button
               onClick={dismiss}
-              className="absolute top-3 right-3 text-gray-500 hover:text-white transition-colors"
+              className="absolute top-3 right-3 text-gray-500 transition-colors hover:text-black"
               aria-label="Close"
             >
               <X size={16} />
@@ -64,13 +64,13 @@ export default function EmailPopup() {
                     <div className="w-7 h-7 rounded-full bg-[#FFE000] flex items-center justify-center shrink-0">
                       <Zap size={13} className="text-black" fill="black" />
                     </div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#FFE000]">Drop Access</span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-[#806300]">Drop Access</span>
                   </div>
 
                   <h3 className="text-xl font-display uppercase leading-tight mb-1">
                     Be First on the Drop List
                   </h3>
-                  <p className="text-gray-400 text-xs mb-4 leading-relaxed">
+                  <p className="mb-4 text-xs leading-relaxed text-gray-600">
                     New flavors. Exclusive deals. You'll know before anyone else.
                   </p>
 
@@ -81,20 +81,20 @@ export default function EmailPopup() {
                         value={email}
                         onChange={(e) => { setEmail(e.target.value); setError(""); }}
                         placeholder="your@email.com"
-                        className="w-full bg-[#242424] border border-[rgba(255,255,255,0.08)] focus:border-[#FFE000] rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition-colors"
+                        className="w-full rounded-xl border border-black/10 bg-gray-50 px-4 py-2.5 text-sm text-black outline-none transition-colors placeholder:text-gray-500 focus:border-[#927000]"
                         autoComplete="email"
                       />
                       {error && <p className="text-[#FF4D4D] text-[10px] mt-1 ml-1">{error}</p>}
                     </div>
                     <button
                       type="submit"
-                      className="bg-[#FFE000] text-black px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-white transition-colors shrink-0 flex items-center gap-1.5"
+                      className="flex shrink-0 items-center gap-1.5 rounded-xl bg-[#FFE000] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-[#1A1A1A] hover:text-white"
                     >
                       In <ArrowRight size={12} />
                     </button>
                   </form>
 
-                  <p className="text-gray-600 text-[10px] mt-2.5 text-center">No spam. Unsubscribe anytime.</p>
+                  <p className="mt-2.5 text-center text-[10px] text-gray-600">No spam. Unsubscribe anytime.</p>
                 </motion.div>
               ) : (
                 <motion.div
@@ -104,8 +104,8 @@ export default function EmailPopup() {
                   className="py-2 text-center"
                 >
                   <div className="text-3xl mb-2">🔥</div>
-                  <h3 className="text-lg font-display uppercase text-[#FFE000]">You're on the list</h3>
-                  <p className="text-gray-400 text-xs mt-1">First drops land in your inbox. Stay ready.</p>
+                  <h3 className="text-lg font-display uppercase text-[#806300]">You're on the list</h3>
+                  <p className="mt-1 text-xs text-gray-600">First drops land in your inbox. Stay ready.</p>
                 </motion.div>
               )}
             </AnimatePresence>
