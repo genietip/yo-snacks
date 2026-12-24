@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowRight, Check, ShoppingBag, X } from "lucide-react";
 import SharedNav from "@/components/SharedNav";
 import { useShopifyCart } from "@/context/ShopifyCartContext";
 import {
@@ -22,7 +22,8 @@ export default function Shop() {
   const [loadError, setLoadError] = useState<string | null>(null);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   const [addingVariant, setAddingVariant] = useState<string | null>(null);
-  const { addItem, cart, configured, error, clearError } = useShopifyCart();
+  const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
+  const { addItem, cart, checkout, configured, error, clearError } = useShopifyCart();
 
   useEffect(() => {
     let active = true;
@@ -68,9 +69,7 @@ export default function Shop() {
     setAddingVariant(variantId);
     try {
       const updatedCart = await addItem(variantId);
-      if (updatedCart?.checkoutUrl) {
-        window.location.assign(updatedCart.checkoutUrl);
-      }
+      if (updatedCart) setCartDrawerOpen(true);
     } catch {
       // The cart context displays the Shopify error next to the shop controls.
     } finally {
@@ -79,10 +78,10 @@ export default function Shop() {
   };
 
   return (
-    <div className="h-screen overflow-hidden bg-[#1A1A1A] text-white">
+    <div className="min-h-screen bg-[#1A1A1A] text-white">
       <SharedNav />
-      <main className="mx-auto flex h-[calc(100svh-5rem)] max-w-7xl flex-col overflow-hidden px-5 py-4 md:px-10 md:py-5">
-        <div className="mb-4 flex shrink-0 flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+      <main className="mx-auto max-w-7xl px-5 py-6 md:px-10 md:py-8">
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className="mb-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#888888]">
               Big flavor, shipped to you
@@ -130,9 +129,9 @@ export default function Shop() {
               </div>
             )}
             <div
-              className="grid min-h-0 flex-1 auto-rows-fr gap-4 overflow-y-auto"
+              className="grid gap-4"
               style={{
-                gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 28rem), 1fr))",
+                gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 18rem), 1fr))",
               }}
             >
               {products.map((product) => {
@@ -146,9 +145,9 @@ export default function Shop() {
                 return (
                   <article
                     key={product.id}
-                    className="flex min-h-0 flex-col overflow-hidden rounded-3xl border border-white/10 bg-[#242424] md:flex-row"
+                    className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#242424]"
                   >
-                    <div className="flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden bg-[#1A1A1A] md:aspect-auto md:w-[38%]">
+                    <div className="flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden bg-[#1A1A1A]">
                       {product.featuredImage ? (
                         <img
                           src={product.featuredImage.url}
@@ -162,8 +161,8 @@ export default function Shop() {
                         </div>
                       )}
                     </div>
-                    <div className="flex min-w-0 flex-1 flex-col p-4 md:p-5">
-                      <h2 className="font-display text-xl uppercase leading-tight md:text-2xl">
+                    <div className="flex min-w-0 flex-1 flex-col p-4">
+                      <h2 className="font-display text-lg uppercase leading-tight">
                         {product.title}
                       </h2>
                       {product.description && (
@@ -197,7 +196,7 @@ export default function Shop() {
                         </label>
                       )}
 
-                      <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+                      <div className="mt-auto flex items-center justify-between gap-3 pt-4">
                         <span className="text-lg font-bold text-[#FFE000]">
                           {variant ? formatShopifyMoney(variant.price) : "Unavailable"}
                         </span>
@@ -219,6 +218,90 @@ export default function Shop() {
           </>
         )}
       </main>
+      {cartDrawerOpen && cart && (
+        <div className="fixed inset-0 z-50">
+          <button
+            type="button"
+            aria-label="Close cart"
+            className="absolute inset-0 bg-black/65"
+            onClick={() => setCartDrawerOpen(false)}
+          />
+          <aside
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="added-to-cart-title"
+            className="absolute inset-y-0 right-0 flex w-full max-w-md flex-col border-l border-white/10 bg-[#1A1A1A] shadow-2xl"
+          >
+            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div>
+                <p className="flex items-center gap-2 text-sm font-bold">
+                  <Check size={16} className="text-[#FFE000]" />
+                  <span id="added-to-cart-title">Added to cart</span>
+                </p>
+                <p className="mt-1 text-xs text-gray-400">
+                  {cart.totalQuantity} {cart.totalQuantity === 1 ? "item" : "items"} in your cart
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Close cart"
+                onClick={() => setCartDrawerOpen(false)}
+                className="rounded-full p-2 text-gray-300 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <X size={20} />
+              </button>
+            </div>
+            <div className="flex-1 space-y-4 overflow-y-auto p-5">
+              {cart.lines.nodes.map((line) => (
+                <div key={line.id} className="flex gap-3">
+                  <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#242424]">
+                    {line.merchandise.product.featuredImage ? (
+                      <img
+                        src={line.merchandise.product.featuredImage.url}
+                        alt={
+                          line.merchandise.product.featuredImage.altText ??
+                          line.merchandise.product.title
+                        }
+                        className="h-full w-full object-contain"
+                      />
+                    ) : (
+                      <ShoppingBag size={20} className="text-[#FFE000]" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h2 className="text-sm font-semibold leading-snug">
+                      {line.merchandise.product.title}
+                    </h2>
+                    {line.merchandise.title !== "Default Title" && (
+                      <p className="mt-1 text-xs text-gray-400">{line.merchandise.title}</p>
+                    )}
+                    <p className="mt-1 text-xs text-gray-400">Qty {line.quantity}</p>
+                  </div>
+                  <p className="shrink-0 text-sm font-semibold">
+                    {formatShopifyMoney(line.merchandise.price)}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="space-y-3 border-t border-white/10 p-5">
+              <Link
+                href="/cart"
+                onClick={() => setCartDrawerOpen(false)}
+                className="flex w-full items-center justify-center rounded-full border border-[#FFE000] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#FFE000] transition-colors hover:bg-[#FFE000]/10"
+              >
+                View Cart ({cart.totalQuantity})
+              </Link>
+              <button
+                type="button"
+                onClick={checkout}
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#FFE000] px-5 py-3 text-xs font-bold uppercase tracking-wider text-black transition-colors hover:bg-white"
+              >
+                Checkout <ArrowRight size={14} />
+              </button>
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   );
 }
